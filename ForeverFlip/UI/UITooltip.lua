@@ -750,6 +750,12 @@ end
 --   situational  your stock and auctions
 UI.TIP_KEEP = 2
 local function tooltipLines(tooltip, data)
+    -- The full market report is available on demand, without crowding the
+    -- normal item tooltip. The client exposes IsControlKeyDown on supported
+    -- builds; a missing API retains the old behaviour.
+    if IsControlKeyDown and not IsControlKeyDown() then
+        return
+    end
     if not F.db or not F.db.settings.tooltipPrices or not tooltip.GetItem then
         return
     end
@@ -1107,6 +1113,21 @@ function UI.tooltips()
         return
     end
     UI.tooltipHooked = true
+    if IsControlKeyDown then
+        local modifier = CreateFrame("Frame")
+        modifier:RegisterEvent("MODIFIER_STATE_CHANGED")
+        modifier:SetScript("OnEvent", function(_, _, key)
+            if key ~= "LCTRL" and key ~= "RCTRL" then return end
+            local function refresh(tooltip)
+                if tooltip and tooltip.IsShown and tooltip:IsShown()
+                    and tooltip.IsTooltipType and tooltip:IsTooltipType(Enum.TooltipDataType.Item)
+                    and tooltip.RefreshData then tooltip:RefreshData() end
+            end
+            refresh(GameTooltip)
+            refresh(ItemRefTooltip)
+        end)
+        UI.tooltipModifierFrame = modifier
+    end
     local function safe(tooltip, data)
         local ok, err = pcall(tooltipLines, tooltip, data)
         if not ok and F.Engine.report then

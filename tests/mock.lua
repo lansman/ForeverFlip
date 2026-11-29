@@ -170,7 +170,7 @@ function methods:GetAtlas()
     return self.atlas
 end
 function methods:RegisterEvent(e)
-    self.events = self.events or {}
+    self.events = rawget(self, "events") or {}
     self.events[e] = true
 end
 -- As in the game, the button must be passed: b.GetFontString() without self is an error there.
