@@ -202,9 +202,9 @@ end
 -- the coin textures (U.coins = false) the letters g, s and c in their colours.
 U.coins = true
 local COIN = {
-    g = "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:0|t",
-    s = "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:0|t",
-    c = "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:0|t",
+    g = "|TInterface\\MoneyFrame\\UI-GoldIcon:0:0:2:-3|t",
+    s = "|TInterface\\MoneyFrame\\UI-SilverIcon:0:0:2:-3|t",
+    c = "|TInterface\\MoneyFrame\\UI-CopperIcon:0:0:2:-3|t",
 }
 local LETTER = { g = "|cffffd100%dg|r", s = "|cffc7c7cf%ds|r", c = "|cffeda55f%dc|r" }
 
