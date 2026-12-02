@@ -734,17 +734,18 @@ function UI.refreshPostNext()
     UI.postNext:SetEnabled(n > 0 and not F.Trade.posting and F.Trade.wayReady())
 end
 
--- Mailbox: one button takes all auction house mail (paced).
+-- The inbox owns this action, so switching to the send tab hides it with the list.
 function UI.mail(open)
-    if not MailFrame then
+    if not InboxFrame or not MailFrameTab1 then
         return
     end
     if not UI.mailButton then
-        UI.mailButton = button(MailFrame, "Take auction mail", 190, function()
+        UI.mailButton = button(InboxFrame, "Take auction mail", 190, function()
             F.Mail.start()
             UI.mail(true)
         end)
-        UI.mailButton:SetPoint("TOPRIGHT", MailFrame, "TOPRIGHT", -40, -28)
+        -- Outside the inbox list and the bulk actions added by mail addons.
+        UI.mailButton:SetPoint("TOPLEFT", MailFrameTab1, "BOTTOMLEFT", 0, -4)
     end
     local n = open and F.Mail.count() or 0
     if n > 0 or F.Mail.job then

@@ -485,7 +485,13 @@ class FeatureTests(unittest.TestCase):
           {sender='Auction House',subject='Auction expired: Boots',items=1},
           {sender='Shady',subject='Auction won: Fake',items=1,cod=100}}
         fire('MAIL_SHOW');assert(ForeverFlip.Mail.count()==3 and ForeverFlip.UI.mailButton:IsShown())
-        ForeverFlip.UI.mailButton:Click();for _=1,40 do run(0.1) end
+        local take=ForeverFlip.UI.mailButton
+        assert(take:IsVisible(),'auction mail action is available in the inbox')
+        InboxFrame:Hide();SendMailFrame:Show();fire('MAIL_INBOX_UPDATE')
+        assert(not take:IsVisible(),'auction mail action must not cover the compose form')
+        SendMailFrame:Hide();InboxFrame:Show()
+        assert(take:IsVisible(),'returning to the inbox shows the action without waiting for mail')
+        take:Click();for _=1,40 do run(0.1) end
         assert(#mailTaken==3 and not ForeverFlip.Mail.job,#mailTaken)
         assert(#inbox==2 and inbox[1].sender=='Friend' and inbox[2].cod==100,'player mail and COD stay')
         local said=false;for _,e in ipairs(ForeverFlip.Log.history) do said=said or e.text:find('auction mail taken') end;assert(said)''')

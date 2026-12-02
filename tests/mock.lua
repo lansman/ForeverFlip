@@ -604,6 +604,10 @@ end
 
 -- Mailbox -------------------------------------------------------------------------------------------
 MailFrame = CreateFrame("Frame")
+InboxFrame = CreateFrame("Frame", nil, MailFrame)
+MailFrameTab1 = CreateFrame("Button", nil, MailFrame)
+SendMailFrame = CreateFrame("Frame", nil, MailFrame)
+SendMailFrame:Hide()
 AUCTION_WON_MAIL_SUBJECT = "Auction won: %s"
 AUCTION_EXPIRED_MAIL_SUBJECT = "Auction expired: %s"
 inbox = {} -- { sender, subject, money, cod, items, invoice }
